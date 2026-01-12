@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login dan Absensi Siswa</title>
+</head>
+<body>
+
+<h2>Login Siswa</h2>
+
+<div id="login">
+  <label>Username</label><br>
+  <input type="text" id="username"><br><br>
+
+  <label>Password</label><br>
+  <input type="password" id="password"><br><br>
+
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="absensi" style="display:none;">
+  <h2>Absensi Siswa</h2>
+
+  <label>Nama Siswa</label><br>
+  <input type="text" id="nama"><br><br>
+
+  <label>Kelas</label><br>
+  <input type="text" id="kelas"><br><br>
+
+  <button onclick="hadir()">Hadir</button>
+  <button onclick="izin()">Izin</button>
+  <button onclick="alpha()">Alpha</button>
+
+  <p id="hasil"></p>
+</div>
+
+<script>
+function login() {
+  var user = document.getElementById("username").value;
+  var pass = document.getElementById("password").value;
+
+  if (user === "siswa" && pass === "12345") {
+    alert("Login berhasil");
+    document.getElementById("login").style.display = "none";
+    document.getElementById("absensi").style.display = "block";
+  } else {
+    alert("Username atau password salah");
+  }
+}
+
+function hadir() {
+  tampilkanHasil("Hadir");
+}
+
+function izin() {
+  tampilkanHasil("Izin");
+}
+
+function alpha() {
+  tampilkanHasil("Alpha");
+}
+
+function tampilkanHasil(status) {
+  var nama = document.getElementById("nama").value;
+  var kelas = document.getElementById("kelas").value;
+
+  document.getElementById("hasil").innerHTML =
+    "Nama: " + nama + "<br>" +
+    "Kelas: " + kelas + "<br>" +
+    "Status: " + status;
+}
+</script>
+
+</body>
+</html>
